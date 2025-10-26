@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - WatchBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="config.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+            <div class="nav-logo">
+                    <a href="index.html"><h2><i class="fas fa-film"></i> WatchBox</h2></a>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-film"></i> Movies</a>
+                    <a href="index.html" class="nav-link"><i class="fas fa-tv"></i> TV Shows</a>
+                    <a href="index.html" class="nav-link"><i class="fas fa-fire"></i> Trending</a>
+                    <a href="index.html" class="nav-link"><i class="fas fa-globe-asia"></i> Asian Drama</a>
+                    <span class="nav-badge">4K</span>
+                </div>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search..." autocomplete="off">
+                        <!-- Search Results Dropdown -->
+                        <div class="search-dropdown" id="searchDropdown" style="display: none;">
+                            <div class="search-dropdown-results" id="searchDropdownResults">
+                                <!-- Results will be loaded here -->
+                            </div>
+                            <button class="search-view-all" id="searchViewAll" style="display: none;">
+                                View all results
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <i class="fas fa-cog settings-icon"></i>
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Clean Overlay Structure -->
+    <header class="details-hero" id="detailsHero">
+        <div class="hero-backdrop" id="heroBackdrop">
+            <div class="hero-overlay">
+                <img src="" alt="Movie Poster" class="hero-poster" id="heroPoster">
+                
+                <div class="hero-text">
+                    <h1 class="hero-title" id="heroTitle">Movie Title</h1>
+                    <p class="hero-tagline" id="heroTagline">"Tagline goes here"</p>
+                    
+                    <!-- Rating & Genres -->
+                    <div class="hero-meta" id="heroMeta">
+                        <span class="rating-badge" id="ratingBadge">7.8</span>
+                        <div class="genre-tags" id="genreTags"></div>
+                    </div>
+                    
+                    <p class="hero-synopsis" id="heroSynopsis">Movie synopsis will appear here...</p>
+                    
+                    <!-- Action Buttons -->
+                    <div class="hero-actions">
+                        <button class="btn-watch-now" id="watchNowBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" style="width: 16px; height: 16px; display: inline-block; margin-right: 8px;"><path d="M3 22v-20l18 10-18 10z" /></svg>
+                            Watch now
+                        </button>
+                        <button class="btn-trailer" id="trailerBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" style="width: 16px; height: 16px; display: inline-block; margin-right: 8px;"><path d="M8 5v14l11-7z" /></svg>
+                            Watch Trailer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="details-main">
+        <div class="container">
+            <div class="details-grid">
+                <!-- Left Column: Tabs & Content -->
+                <div class="details-left">
+                    <!-- Tab Navigation -->
+                    <div class="details-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="credits">Credits</button>
+                        <button class="tab-btn" data-tab="watch">Watch</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                        <button class="tab-btn" data-tab="images">Images</button>
+                        <button class="tab-btn" data-tab="videos">Videos</button>
+                        <button class="tab-btn" data-tab="recommendations">Recommendations</button>
+                        <button class="tab-btn" data-tab="similar">Similar</button>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content active" id="tab-overview">
+                        <div class="overview-section">
+                            <p class="overview-text" id="overviewText"></p>
+                            
+                            <!-- Collection Artwork (if available) -->
+                            <div class="collection-art" id="collectionArt" style="display: none;">
+                                <img src="" alt="Collection" id="collectionImage">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-credits">
+                        <p class="text-secondary">Credits information coming soon...</p>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-watch">
+                        <p class="text-secondary">Watch options coming soon...</p>
+                </div>
+                    
+                    <div class="tab-content" id="tab-reviews">
+                        <p class="text-secondary">Reviews coming soon...</p>
+            </div>
+                    
+                    <div class="tab-content" id="tab-images">
+                        <p class="text-secondary">Images coming soon...</p>
+        </div>
+                    
+                    <div class="tab-content" id="tab-videos">
+                        <p class="text-secondary">Videos coming soon...</p>
+    </div>
+
+                    <div class="tab-content" id="tab-recommendations">
+                        <p class="text-secondary">Recommendations coming soon...</p>
+            </div>
+                    
+                    <div class="tab-content" id="tab-similar">
+                        <p class="text-secondary">Similar movies coming soon...</p>
+            </div>
+        </div>
+                
+                <!-- Right Column: Movie Info -->
+                <aside class="details-right">
+                    <!-- Info Card -->
+                    <div class="info-card">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <h4 class="info-label">Release Date</h4>
+                                <p class="info-value" id="infoReleaseDate">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Status</h4>
+                                <p class="info-value" id="infoStatus">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Original Title</h4>
+                                <p class="info-value" id="infoOriginalTitle">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Runtime</h4>
+                                <p class="info-value" id="infoRuntime">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Budget</h4>
+                                <p class="info-value" id="infoBudget">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Revenue</h4>
+                                <p class="info-value" id="infoRevenue">-</p>
+            </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Language</h4>
+                                <p class="info-value" id="infoLanguage">-</p>
+        </div>
+                            <div class="info-item">
+                                <h4 class="info-label">Production Companies</h4>
+                                <p class="info-value" id="infoProduction">-</p>
+            </div>
+        </div>
+                    </div>
+                    
+                    <!-- Collection Card (if part of collection) -->
+                    <div class="collection-card" id="collectionCard" style="display: none;">
+                        <img src="" alt="Collection" class="collection-poster" id="collectionPoster">
+                        <div class="collection-info">
+                            <p class="collection-label">Part of</p>
+                            <h3 class="collection-title" id="collectionTitle">Collection Name</h3>
+                            <p class="collection-desc" id="collectionDesc">Includes multiple movies...</p>
+                            <button class="btn-collection">View The Collection</button>
+            </div>
+        </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer style="background: var(--primary-bg); padding: 60px 0 30px; margin-top: 80px; border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="footer-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="color: var(--text-primary); font-size: 1.2rem; margin-bottom: 20px;">Watch Movies Online</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">Stream the latest movies and TV shows in HD quality. Your ultimate entertainment destination.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1rem;">Movies</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Action</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Comedy</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Drama</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 15px; font-size: 1rem;">Shows</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Trending</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Popular</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Top Rated</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">© 2025 WatchBox. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="movie-details.js"></script>
+</body>
+</html>

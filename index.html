@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WatchBox - Your Ultimate Streaming Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="smooth-animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation - Mapple.mov Style -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h2><i class="fas fa-film"></i> WatchBox</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-filter="movie">
+                    <i class="fas fa-film"></i> Movies
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <a href="#" class="nav-link" data-filter="tv">
+                    <i class="fas fa-tv"></i> TV Shows
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <a href="#" class="nav-link" data-filter="trending">
+                    <i class="fas fa-fire"></i> Trending
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <a href="#" class="nav-link" data-filter="asian">
+                    <i class="fas fa-globe-asia"></i> Asian Drama
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-ellipsis-h"></i> More
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <span class="nav-badge">4K</span>
+            </div>
+            <div class="nav-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search..." autocomplete="off">
+                    <i class="fas fa-cog" style="margin-left: 20px; color: var(--text-secondary); cursor: pointer; font-size: 18px;"></i>
+                    <!-- Search Results Dropdown -->
+                    <div class="search-dropdown" id="searchDropdown" style="display: none;">
+                        <div class="search-dropdown-results" id="searchDropdownResults">
+                            <!-- Results will be loaded here -->
+                        </div>
+                        <button class="search-view-all" id="searchViewAll" style="display: none;">
+                            View all results
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel Section -->
+    <section class="hero-carousel">
+        <div class="carousel-container" id="carouselContainer">
+            <!-- Slides will be dynamically loaded here -->
+        </div>
+        
+        <!-- Navigation Arrows -->
+        <button class="carousel-arrow carousel-arrow-left" id="prevSlide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-arrow carousel-arrow-right" id="nextSlide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Navigation Dots -->
+        <div class="carousel-dots" id="carouselDots">
+            <!-- Dots will be dynamically added -->
+        </div>
+    </section>
+
+    <!-- React Layout Pattern - Exact Structure -->
+    <main class="main-content" style="max-width: 1280px; margin: 0 auto; padding: 64px 16px;">
+        
+        <!-- Medium Posters Grid #1 (2x5 grid, h-80) -->
+        <section class="medium-posters-section">
+            <div class="medium-posters-grid" id="mediumPosters1">
+                <!-- 10 medium-sized posters (2 rows x 5 cols) -->
+            </div>
+        </section>
+
+        <!-- Two Big Fullscreen Features Pair #1 -->
+        <section class="fullscreen-features-section">
+            <div class="fullscreen-features-grid" id="fullscreenPair1">
+                <!-- 2 full-screen height features side by side -->
+            </div>
+        </section>
+
+        <!-- Two Big Fullscreen Features Pair #2 -->
+        <section class="fullscreen-features-section">
+            <div class="fullscreen-features-grid" id="fullscreenPair2">
+                <!-- 2 full-screen height features side by side -->
+            </div>
+        </section>
+
+        <!-- Medium Posters Grid #2 (2x5 grid, h-80) -->
+        <section class="medium-posters-section">
+            <div class="medium-posters-grid" id="mediumPosters2">
+                <!-- Another 10 medium-sized posters -->
+            </div>
+        </section>
+
+        <!-- Two Big Fullscreen Features Pair #3 (Final) -->
+        <section class="fullscreen-features-section">
+            <div class="fullscreen-features-grid" id="fullscreenPair3">
+                <!-- Final 2 full-screen height features -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img id="modalPoster" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span id="modalYear"></span>
+                        <span id="modalRating"></span>
+                        <span id="modalDuration"></span>
+                    </div>
+                    <p id="modalDescription"></p>
+                    <div class="modal-genres" id="modalGenres"></div>
+                    <div class="modal-actions">
+                        <button class="btn btn-play">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                        <button class="btn btn-add">
+                            <i class="fas fa-plus"></i>
+                            Add to List
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <span class="video-close">&times;</span>
+            <div class="video-container">
+                <iframe id="videoPlayer" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - Mapple.mov Style -->
+    <footer style="background: var(--primary-bg); padding: 60px 0 30px; margin-top: 80px; border-top: 1px solid var(--border-color);">
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                        <i class="fas fa-film" style="color: var(--text-primary); font-size: 20px;"></i>
+                        <h3 style="color: var(--text-primary); margin: 0; font-size: 1.25rem; font-weight: 600;">Watch Movies Online</h3>
+                    </div>
+                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.9rem;">Watch movies, TV shows, and listen to audiobooks online for free. Discover millions of titles and enjoy unlimited entertainment.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Movies</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;">Discover</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Popular</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Now Playing</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Upcoming</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Shows</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Discover</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Popular</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Airing Today</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">On The Air</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">TV</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Live TV</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Sports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Trending</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Movies</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Shows</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Community</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;"><i class="fab fa-discord"></i> Discord</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Development</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Alternate Sites</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 24px; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">© 2025 WatchBox. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js?v=19"></script>
+    <script src="script.js?v=19"></script>
+    
+    <!-- Carousel Debug Script -->
+    <script>
+        console.log('%c🔍 CAROUSEL DEBUG ACTIVE', 'color: red; font-size: 20px; font-weight: bold;');
+        
+        window.addEventListener('load', function() {
+            console.log('🔍 Window loaded, checking carousel...');
+            const container = document.getElementById('carouselContainer');
+            console.log('🔍 Carousel container:', container);
+            console.log('🔍 Container innerHTML:', container?.innerHTML);
+            console.log('🔍 Container children:', container?.children.length);
+            
+            // If empty after 3 seconds, force setup
+            setTimeout(() => {
+                if (!container || container.children.length === 0) {
+                    console.error('❌ CAROUSEL IS EMPTY! Forcing setup...');
+                    if (typeof setupHero === 'function') {
+                        console.log('✅ Calling setupHero() manually...');
+                        setupHero();
+                    } else {
+                        console.error('❌ setupHero function not found!');
+                    }
+                } else {
+                    console.log('✅ Carousel has', container.children.length, 'slides');
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch - WatchBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="watch.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- IMPORTANT: Load config FIRST -->
+    <script src="config.js"></script>
+</head>
+<body class="watch-page">
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h2><i class="fas fa-film"></i> WatchBox</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-film"></i> Movies
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-tv"></i> TV Shows
+                    <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-fire"></i> Trending
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-globe-asia"></i> Asian Drama
+                </a>
+            </div>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="navSearch" placeholder="Search movies, shows...">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="watch-main-container">
+        
+        <!-- Video Player -->
+        <div class="video-player-container" id="videoPlayerContainer">
+            <iframe 
+                id="videoPlayer" 
+                src="" 
+                frameborder="0" 
+                allowfullscreen 
+                allow="autoplay; fullscreen; picture-in-picture"
+                style="width: 100%; height: 100%; border-radius: 12px;">
+            </iframe>
+        </div>
+
+        <!-- Movie/Collection Section -->
+        <section class="collection-showcase" id="collectionSection" style="display: none;">
+            <div class="collection-showcase-inner">
+                <div class="collection-showcase-content">
+                    <div class="collection-image" id="collectionImage"></div>
+                    <div class="collection-info">
+                        <div class="collection-label">Part of</div>
+                        <h3 class="collection-name" id="collectionName">Collection Name</h3>
+                        <p class="collection-description" id="collectionDescription">Includes: Movie 1, Movie 2, Movie 3</p>
+                        <button class="btn-view-collection" id="viewCollectionBtn">
+                            View The Collection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Server & Episode Controls Section -->
+        <section class="control-panel-republica">
+            <h4 class="control-panel-title">Select Server</h4>
+            <div class="control-panel-selectors">
+                <!-- Server Selector -->
+                <select class="control-select" id="serverSelectDropdown">
+                    <option value="">Select Server...</option>
+                </select>
+                
+                <!-- Season Selector (TV Shows Only) -->
+                <select class="control-select" id="seasonSelectDropdown" style="display: none;">
+                    <option value="1">Season 1</option>
+                </select>
+                
+                <!-- Episode Quick Selector (TV Shows Only) -->
+                <select class="control-select" id="episodeSelectDropdown" style="display: none;">
+                    <option value="1">Episode 1</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Episodes List (TV Shows Only) -->
+        <section class="episodes-section-republica" id="episodesSection" style="display: none;">
+            <div class="episodes-header">
+                <div class="episodes-header-left">
+                    <h3 class="episodes-title">Episodes</h3>
+                    <span class="episodes-count" id="episodesCount">0</span>
+                </div>
+                <div class="episodes-search-wrapper">
+                    <input 
+                        type="text" 
+                        class="episodes-search" 
+                        id="episodesSearch" 
+                        placeholder="Search episodes..."
+                    >
+                </div>
+            </div>
+
+            <div class="episodes-list-republica" id="episodesListRepublica">
+                <!-- Episodes will be loaded here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--border-color); margin-top: 80px;">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 60px 32px 32px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px; margin-bottom: 32px;">
+                <div>
+                    <h3 style="color: var(--text-primary); font-size: 1.5rem; margin-bottom: 16px; font-weight: 700;">
+                        <i class="fas fa-film"></i> WatchBox
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+                        Stream the latest movies and TV shows in HD quality. Your ultimate entertainment destination.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Browse</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Movies</a></li>
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Shows</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Legal</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="terms.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Terms of Service</a></li>
+                        <li style="margin-bottom: 10px;"><a href="privacy.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 24px; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">© 2025 WatchBox. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="watch.js"></script>
+</body>
+</html>

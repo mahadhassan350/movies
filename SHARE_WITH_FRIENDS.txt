@@ -1,0 +1,104 @@
+═══════════════════════════════════════════════════════════
+🎬 WatchBox - Share with Friends (Same WiFi)
+═══════════════════════════════════════════════════════════
+
+✅ YOUR SERVER IS RUNNING!
+
+📍 YOUR LOCAL IP: 192.168.1.109
+🔗 PORT: 8000
+
+═══════════════════════════════════════════════════════════
+📱 SHARE THESE LINKS WITH YOUR FRIENDS:
+═══════════════════════════════════════════════════════════
+
+🏠 Homepage:
+   http://192.168.1.109:8000/index.html
+
+🔍 Or just:
+   http://192.168.1.109:8000
+
+═══════════════════════════════════════════════════════════
+⚠️ IMPORTANT REQUIREMENTS:
+═══════════════════════════════════════════════════════════
+
+✅ Your friends MUST be on the SAME WiFi network as you
+✅ Your PC must stay ON and connected to WiFi
+✅ The server must keep running (don't close the terminal)
+✅ Windows Firewall might block it - see instructions below
+
+═══════════════════════════════════════════════════════════
+🔥 IF FIREWALL BLOCKS IT:
+═══════════════════════════════════════════════════════════
+
+1. Go to Windows Settings
+2. Search "Allow an app through Windows Firewall"
+3. Click "Change settings"
+4. Click "Allow another app..."
+5. Browse to: C:\Python\python.exe (or wherever Python is)
+6. Add it
+7. Make sure both Private and Public are checked
+
+OR simply:
+When Windows asks "Allow Python to communicate on networks?"
+→ Click "Allow access"
+
+═══════════════════════════════════════════════════════════
+🧪 HOW TO TEST IT YOURSELF:
+═══════════════════════════════════════════════════════════
+
+1. Open your browser
+2. Go to: http://localhost:8000
+   OR: http://192.168.1.109:8000
+3. If you see your website → It's working!
+
+═══════════════════════════════════════════════════════════
+📱 INSTRUCTIONS FOR YOUR FRIENDS:
+═══════════════════════════════════════════════════════════
+
+Send them this message:
+
+"Hey! I'm hosting a movie streaming site on my local network!
+Connect to the same WiFi as me, then go to:
+
+http://192.168.1.109:8000
+
+Enjoy! 🎬"
+
+═══════════════════════════════════════════════════════════
+🛑 TO STOP THE SERVER:
+═══════════════════════════════════════════════════════════
+
+In the terminal/command prompt where the server is running:
+Press: Ctrl + C
+
+═══════════════════════════════════════════════════════════
+💡 TROUBLESHOOTING:
+═══════════════════════════════════════════════════════════
+
+❌ "Can't connect" / "Site not available"
+   → Check: Are you on the same WiFi?
+   → Check: Is Windows Firewall blocking it?
+   → Check: Is the server still running?
+   → Check: Did your IP address change? (run ipconfig again)
+
+❌ Server stopped working
+   → Go back to the terminal
+   → Run: python -m http.server 8000
+
+❌ Changed IP address (after reconnecting to WiFi)
+   → Run: ipconfig
+   → Find new IPv4 Address
+   → Share new URL with friends
+
+═══════════════════════════════════════════════════════════
+✅ SERVER STATUS:
+═══════════════════════════════════════════════════════════
+
+🟢 Server is currently RUNNING on port 8000
+🟢 Accessible at: http://192.168.1.109:8000
+
+Keep this terminal window open!
+Your friends can now access your site! 🎉
+
+═══════════════════════════════════════════════════════════
+
